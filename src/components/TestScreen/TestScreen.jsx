@@ -73,7 +73,8 @@ const APP_TEST_CONFIG = {
                 Login: COMMON_LOGIN, 
                 Onboarding: "tests/test_suites/end_to_end/regular_client/test_onboarding_pytest.py",
                 CropHealth: "tests/test_suites/end_to_end/regular_client/test_crophealth_pytest.py",
-                FieldUpdates: "tests/test_suites/end_to_end/regular_client/test_field_updates_pytest.py" 
+                FieldUpdates: "tests/test_suites/end_to_end/regular_client/test_field_updates_pytest.py",
+                DiagnosisUpdates: "tests/test_suites/end_to_end/regular_client/test_diagnosis_updates_pytest.py"
             },
             "Sanity":     { Login: COMMON_LOGIN },
         },
