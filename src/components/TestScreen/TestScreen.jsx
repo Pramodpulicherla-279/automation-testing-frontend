@@ -58,7 +58,8 @@ const APP_TEST_CONFIG = {
                 Onboarding: "tests/test_suites/end_to_end/regular_farmer/test_onboarding_pytest.py",
                 CropHealth: "tests/test_suites/end_to_end/regular_farmer/test_crophealth_pytest.py",
                 FarmerUpdates: "tests/test_suites/end_to_end/regular_farmer/test_farmer_updates_pytest.py",
-                DiagnosisUpdates: "tests/test_suites/end_to_end/regular_farmer/test_diagnosis_updates_pytest.py"
+                DiagnosisUpdates: "tests/test_suites/end_to_end/regular_farmer/test_diagnosis_updates_pytest.py",
+                POPUpdates: "tests/test_suites/end_to_end/regular_farmer/test_pop_updates_pytest.py"
             },
             "Sanity":     { Login: COMMON_LOGIN },
         },
@@ -74,7 +75,8 @@ const APP_TEST_CONFIG = {
                 Onboarding: "tests/test_suites/end_to_end/regular_client/test_onboarding_pytest.py",
                 CropHealth: "tests/test_suites/end_to_end/regular_client/test_crophealth_pytest.py",
                 FieldUpdates: "tests/test_suites/end_to_end/regular_client/test_field_updates_pytest.py",
-                DiagnosisUpdates: "tests/test_suites/end_to_end/regular_client/test_diagnosis_updates_pytest.py"
+                DiagnosisUpdates: "tests/test_suites/end_to_end/regular_client/test_diagnosis_updates_pytest.py",
+                POPUpdates: "tests/test_suites/end_to_end/regular_client/test_pop_updates_pytest.py"
             },
             "Sanity":     { Login: COMMON_LOGIN },
         },
