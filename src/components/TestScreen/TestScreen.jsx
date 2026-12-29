@@ -52,7 +52,7 @@ const APP_TEST_CONFIG = {
         label: "Krishivaas Farmer (Regular)",
         test_type: {
             "Smoke":      { Login: COMMON_LOGIN },
-            "Regression": { Login: "tests\test_suites\regression\common\test_login_pytest.py" },
+            "Regression": { Login: "tests/test_suites/regression/common/test_login_pytest.py" },
             "End-to-End": { 
                 Login: COMMON_LOGIN, 
                 Onboarding: "tests/test_suites/end_to_end/regular_farmer/test_onboarding_pytest.py",
@@ -69,7 +69,7 @@ const APP_TEST_CONFIG = {
         label: "Krishivaas Client (Regular)",
         test_type: {
             "Smoke":      { Login: COMMON_LOGIN },
-            "Regression": { Login: "tests\test_suites\regression\common\test_login_pytest.py" },
+            "Regression": { Login: "tests/test_suites/regression/common/test_login_pytest.py" },
             "End-to-End": { 
                 Login: COMMON_LOGIN, 
                 Onboarding: "tests/test_suites/end_to_end/regular_client/test_onboarding_pytest.py",
@@ -86,7 +86,7 @@ const APP_TEST_CONFIG = {
         label: "Krishivaas Telangana Farmer",
         test_type: {
             "Smoke":      { Login: COMMON_LOGIN },
-            "Regression": { Login: "tests\test_suites\regression\common\test_login_pytest.py" },
+            "Regression": { Login: "tests/test_suites/regression/common/test_login_pytest.py" },
             "End-to-End": { 
                 Login: COMMON_LOGIN,
                 CropHealth: "tests/test_suites/end_to_end/state_farmer/test_crophealth_pytest.py",
@@ -101,7 +101,7 @@ const APP_TEST_CONFIG = {
         label: "Krishivaas Telangana Client",
         test_type: {
             "Smoke":      { Login: COMMON_LOGIN },
-            "Regression": { Login: "tests\test_suites\regression\common\test_login_pytest.py" },
+            "Regression": { Login: "tests/test_suites/regression/common/test_login_pytest.py" },
             "End-to-End": {
                 Login:      COMMON_LOGIN,
                 CropHealth: "tests/test_suites/end_to_end/state_client/test_crophealth_pytest.py",
