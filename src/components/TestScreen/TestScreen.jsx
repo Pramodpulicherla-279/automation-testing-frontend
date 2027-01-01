@@ -208,75 +208,75 @@ const ReadyTestCases = ({ modules }) => {
     ));
     const key = paths.join(',');
 
-    useEffect(() => {
-        if (!paths.length) { setSourceByPath({}); return; }
-        setLoading(true);
-        Promise.all(
-            paths.map((p) =>
-                catalogService.discoverAutomationTests(p)
-                    .then((items) => [p, items || []])
-                    .catch(() => [p, []])
-            )
-        ).then((entries) => {
-            setSourceByPath(Object.fromEntries(entries));
-            setLoading(false);
-        });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [key]);
+//     useEffect(() => {
+//         if (!paths.length) { setSourceByPath({}); return; }
+//         setLoading(true);
+//         Promise.all(
+//             paths.map((p) =>
+//                 catalogService.discoverAutomationTests(p)
+//                     .then((items) => [p, items || []])
+//                     .catch(() => [p, []])
+//             )
+//         ).then((entries) => {
+//             setSourceByPath(Object.fromEntries(entries));
+//             setLoading(false);
+//         });
+//         // eslint-disable-next-line react-hooks/exhaustive-deps
+//     }, [key]);
 
-    if (!selected.length) return null;
+//     if (!selected.length) return null;
 
-    return (
-        <div className="dashboard-card">
-            <h3 className="card-title">
-                <CheckCircle size={20} className="icon-blue" /> Test Cases Ready to Run
-            </h3>
-            {loading ? (
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Loading test cases...</div>
-            ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-                    {selected.map((m) => (
-                        <div key={m.name}>
-                            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                                {m.name}
-                            </div>
-                            {(m.runTargets || []).map((rt) => {
-                                const fns = sourceByPath[rt.path] || [];
-                                return (
-                                    <div key={rt.path} style={{ marginBottom: '6px' }}>
-                                        <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginBottom: '3px' }}>
-                                            {rt.path} <span style={{ fontStyle: 'italic' }}>· {rt.types.join(', ')}</span>
-                                        </div>
-                                        {fns.length === 0 ? (
-                                            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                                                No <code>test_*</code> functions found (suite not built yet).
-                                            </div>
-                                        ) : (
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                                                {fns
-                                                    .slice()
-                                                    .sort((a, b) => (a.function_name || '').localeCompare(b.function_name || ''))
-                                                    .map((s) => (
-                                                        <div key={s.function_name} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', flexWrap: 'wrap' }}>
-                                                            <span style={{ color: 'var(--text-primary)', flex: 1, minWidth: '120px' }}>{s.title || s.function_name}</span>
-                                                            <span style={{ fontFamily: 'monospace', color: '#7C3AED', fontSize: '0.72rem', flexShrink: 0 }}
-                                                                title={s.line ? `Source function (line ${s.line})` : 'Source function'}>
-                                                                def {s.function_name}()
-                                                            </span>
-                                                        </div>
-                                                    ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    ))}
-                </div>
-            )}
-        </div>
-    );
-};
+//     return (
+//         <div className="dashboard-card">
+//             <h3 className="card-title">
+//                 <CheckCircle size={20} className="icon-blue" /> Test Cases Ready to Run
+//             </h3>
+//             {loading ? (
+//                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Loading test cases...</div>
+//             ) : (
+//                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+//                     {selected.map((m) => (
+//                         <div key={m.name}>
+//                             <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '4px' }}>
+//                                 {m.name}
+//                             </div>
+//                             {(m.runTargets || []).map((rt) => {
+//                                 const fns = sourceByPath[rt.path] || [];
+//                                 return (
+//                                     <div key={rt.path} style={{ marginBottom: '6px' }}>
+//                                         <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginBottom: '3px' }}>
+//                                             {rt.path} <span style={{ fontStyle: 'italic' }}>· {rt.types.join(', ')}</span>
+//                                         </div>
+//                                         {fns.length === 0 ? (
+//                                             <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+//                                                 No <code>test_*</code> functions found (suite not built yet).
+//                                             </div>
+//                                         ) : (
+//                                             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+//                                                 {fns
+//                                                     .slice()
+//                                                     .sort((a, b) => (a.function_name || '').localeCompare(b.function_name || ''))
+//                                                     .map((s) => (
+//                                                         <div key={s.function_name} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', flexWrap: 'wrap' }}>
+//                                                             <span style={{ color: 'var(--text-primary)', flex: 1, minWidth: '120px' }}>{s.title || s.function_name}</span>
+//                                                             <span style={{ fontFamily: 'monospace', color: '#7C3AED', fontSize: '0.72rem', flexShrink: 0 }}
+//                                                                 title={s.line ? `Source function (line ${s.line})` : 'Source function'}>
+//                                                                 def {s.function_name}()
+//                                                             </span>
+//                                                         </div>
+//                                                     ))}
+//                                             </div>
+//                                         )}
+//                                     </div>
+//                                 );
+//                             })}
+//                         </div>
+//                     ))}
+//                 </div>
+//             )}
+//         </div>
+//     );
+// };
 
 /* ─── TestTypeCases — maps selected test types to the tests they'll run ────────
  * For each selected test type, shows BOTH sides of the type membership model:
