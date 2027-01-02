@@ -69,7 +69,10 @@ const APP_TEST_CONFIG = {
         label: "Krishivaas Client (Regular)",
         test_type: {
             "Smoke":      { Login: COMMON_LOGIN },
-            "Regression": { Login: "tests/test_suites/regression/common/test_login_pytest.py" },
+            "Regression": { 
+                          Login: "tests/test_suites/regression/common/test_login_pytest.py",
+                          Onboarding: "tests/test_suites/regression/regular_client/test_onboarding_pytest.py" 
+                          },
             "End-to-End": { 
                 Login: COMMON_LOGIN, 
                 Onboarding: "tests/test_suites/end_to_end/regular_client/test_onboarding_pytest.py",
